@@ -38,6 +38,8 @@ WebAssembly 组件，需要插件 API 1.16 及以上的 OpenIDEA。检查功能�
 
 不授予 `process:xcrun` 时目录照常显示，Validate 会提示该能力未开启。插件不访问网络。
 
+![为测试生成的资源目录：浅色和深色图片集、颜色集、App 图标、actool 警告](https://raw.githubusercontent.com/wildcatDownstairs/openidea-ios-assets/main/docs/screenshot.png)
+
 ## 安装
 
 在 Settings › Plugins › Available 搜索 iOS Asset Catalogs；或从
@@ -70,6 +72,7 @@ tests/
   fixtures/          Sample.xcassets（为测试生成的临时目录）和 actool 对它的真实输出
 web/、dist/          构建产物，即打包的内容（不提交；打包前先 yarn build）
 icon-candidates/     图标草稿（不进包）
+docs/                README 截图（不进包）
 ```
 
 ## 构建

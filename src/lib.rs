@@ -194,7 +194,12 @@ impl Assets {
         let project = project_for(catalog, ctx)?;
         let _task = host::begin_task("Validating asset catalog", false);
         // `xcrun` runs PATH programs too: no extra grants for mktemp and rm
-        let tmp = project.run_process("xcrun", &["mktemp".into(), "-d".into(), "-t".into(), "ios-assets".into()], None)?;
+        let tmp = project
+            .run_process("xcrun", &["mktemp".into(), "-d".into(), "-t".into(), "ios-assets".into()], None)
+            .map_err(|e| match e {
+                Error::Denied(_) => Error::Denied("Allow process:xcrun in Settings › Plugins to validate with actool".into()),
+                e => e,
+            })?;
         let tmp = tmp.stdout.trim().to_owned();
         if tmp.is_empty() {
             return Err(Error::Failed("mktemp gave no folder".into()));

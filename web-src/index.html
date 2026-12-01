@@ -178,7 +178,7 @@
       }
       .slot-info {
         min-width: 0;
-        word-break: break-all;
+        overflow-wrap: anywhere;
       }
       .muted {
         color: var(--openidea-fg-muted);
@@ -235,6 +235,19 @@
       .problem .where {
         flex: none;
         color: var(--openidea-fg-muted);
+      }
+      .problem span:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #detail .error,
+      #detail .warn {
+        overflow-wrap: anywhere;
+      }
+      .none .bar input,
+      .none .bar button,
+      .none #detail {
+        display: none;
       }
     </style>
   </head>

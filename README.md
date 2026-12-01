@@ -43,6 +43,8 @@ macOS with Xcode. Capabilities:
 Without `process:xcrun` the catalog still shows; Validate reports that the capability is off. It has no network
 access.
 
+![An asset catalog made for the tests: image sets with light and dark images, color sets, App Icons, actool warnings](https://raw.githubusercontent.com/wildcatDownstairs/openidea-ios-assets/main/docs/screenshot.png)
+
 ## Install
 
 Search for iOS Asset Catalogs in Settings › Plugins › Available; or download the `.oiplugin` from
@@ -77,6 +79,7 @@ tests/
   fixtures/          Sample.xcassets (a throwaway catalog made for the tests) and actool's real output on it
 web/, dist/          build output, what the package ships (not committed; run yarn build before packing)
 icon-candidates/     icon drafts (not in the package)
+docs/                README screenshot (not in the package)
 ```
 
 ## Build

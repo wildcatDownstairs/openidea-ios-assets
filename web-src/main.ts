@@ -103,7 +103,9 @@ function preview(a: Asset): HTMLElement {
 }
 
 function tile(a: Asset): HTMLElement {
-  const issues = issueCount(a) + problemsOf(a).filter((p) => p.severity !== "note").length;
+  // actool 也报多余文件和不存在的文件：issueCount 已经算过，不重复计
+  const extra = problemsOf(a).filter((p) => p.severity !== "note" && !/unassigned child|does not exist/.test(p.message));
+  const issues = issueCount(a) + extra.length;
   const t = el(
     "button",
     { className: `tile${a.path === selected ? " selected" : ""}`, title: a.path },
@@ -246,10 +248,12 @@ openidea.onMessage((text) => {
   switch (m.op) {
     case "none":
       status.textContent = "Not in an asset catalog";
-      grid.replaceChildren(el("div", { className: "empty" }, `${m.path} isn't inside an .xcassets folder. Use Open as Text in the tab's menu to edit it.`));
+      document.body.classList.add("none");
+      grid.replaceChildren(el("div", { className: "empty" }, `${m.path} isn't inside an .xcassets folder: use Open as Text below to edit it.`));
       detail.replaceChildren();
       break;
     case "catalog": {
+      document.body.classList.remove("none");
       catalogPath = m.catalog as string;
       catalog = parseCatalog(m.files as string[], m.contents as Record<string, string>);
       if (m.selected && catalog.assets.some((a) => a.path === m.selected)) selected = m.selected as string;

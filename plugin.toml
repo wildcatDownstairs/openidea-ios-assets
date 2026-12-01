@@ -1,0 +1,59 @@
+id = "wildcatdownstairs.ios-assets"
+name = "iOS Asset Catalogs"
+version = "0.1.0"
+description = "Open any Contents.json in an .xcassets folder, right-click › iOS Assets: Open Asset Catalog…, Tools › iOS Assets: Open Asset Catalog…, or the Asset Catalogs tool window. Shows an Xcode asset catalog (.xcassets): image sets with their 1x/2x/3x and light/dark images, color sets as swatches with their values, App Icon slots with empty and wrongly sized ones flagged, data and symbol sets. Validate runs actool and puts its errors and warnings in Problems. Read-only for now. macOS only. / 入口：打开 .xcassets 里的任意 Contents.json、右键 › iOS Assets: Open Asset Catalog…、Tools › iOS Assets: Open Asset Catalog…，或 Asset Catalogs 工具窗口。查看 Xcode 资源目录（.xcassets）：图片集的 1x/2x/3x 和浅色/深色图片、颜色集的色块和数值、App 图标的各个槽位（标出空槽和尺寸不对的图）、数据集和符号集。Validate 用 actool 检查，错误和警告进 Problems。目前只读。仅 macOS。"
+authors = ["wildcatDownstairs"]
+homepage = "https://github.com/wildcatDownstairs/openidea-ios-assets"
+license = "MIT"
+change-notes = "0.1.0 — First release: view image, color, App Icon, data and symbol sets of an .xcassets catalog; validate it with actool into Problems. / 首个版本：查看 .xcassets 里的图片集、颜色集、App 图标、数据集和符号集；用 actool 检查并把结果放进 Problems。"
+categories = ["tools"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.16"
+wasm = "dist/plugin.wasm"
+# Opening a Swift or Objective-C file shows the Asset Catalogs tool window when the project has a catalog.
+activation = ["on-view:catalog", "on-view:catalogs", "on-language:swift", "on-language:objective-c"]
+
+[capabilities]
+# project.read: list the catalog's files, read Contents.json and images, publish actool's problems.
+required = ["project.read"]
+# xcrun: actool (Validate), and mktemp/rm for its throwaway output folder.
+optional = ["process:xcrun"]
+
+[[contributes.commands]]
+id = "open"
+title = "iOS Assets: Open Asset Catalog…"
+category = "iOS Assets"
+
+[[contributes.commands]]
+id = "validate"
+title = "iOS Assets: Validate Asset Catalogs"
+category = "iOS Assets"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"
+
+[[contributes.menus]]
+menu = "tools"
+command = "validate"
+
+# ponytail: shown on every project item (when clauses can't test the item's name); off a catalog it lists them
+[[contributes.menus]]
+menu = "projectView.context"
+command = "open"
+
+[[contributes.customEditors]]
+id = "catalog"
+title = "Asset Catalog"
+# Every Contents.json of an asset catalog: the catalog's own opens it, a set's opens it at that set.
+patterns = ["Contents.json"]
+priority = "default"
+web = "web/index.html"
+
+[[contributes.views]]
+id = "catalogs"
+title = "Asset Catalogs"
+icon = "icons/toolwindow.svg"
+location = "left"
+when = "plugin.wildcatdownstairs.ios-assets.catalogs"

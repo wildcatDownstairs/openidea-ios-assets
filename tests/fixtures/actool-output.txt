@@ -1,0 +1,15 @@
+/* com.apple.actool.errors */
+/X/Sample.xcassets: error: Symbol image file 'file:///X/Sample.xcassets/custom.heart.symbolset/custom.heart.svg' must have a glyph for Regular weight Medium size
+/* com.apple.actool.document.errors */
+/X/Sample.xcassets:./custom.heart.symbolset/[universal][][][]: error: The SVG file provided for the symbol image set ’custom.heart‘ is not suitable: Symbol image file '(null)' must have a glyph for Regular weight Medium size
+/* com.apple.actool.document.warnings */
+/X/Sample.xcassets:./Icons/Star.imageset/[universal][][][2x][][][][][][][][][][]: warning: The file "missing@2x.png" for the image set "Star" does not exist.
+/X/Sample.xcassets:./Logo.imageset/(null)[2d][stray.png]: warning: The image set "Logo" has an unassigned child.
+/X/Sample.xcassets:./OldIcon.appiconset/[][iphone][60x60][][][3x][][][][]: warning: OldIcon.appiconset/icon-wrong.png is 100x100 but should be 180x180.
+/X/Sample.xcassets:./Icons/Star.imageset/[universal][][][2x][][][][][][][][][][]: warning: The file "missing@2x.png" for the image set "Star" does not exist.
+/X/Sample.xcassets:./Logo.imageset/(null)[2d][stray.png]: warning: The image set "Logo" has an unassigned child.
+/X/Sample.xcassets:./Icons/Star.imageset/[universal][][][2x][][][][][][][][][][]: warning: The file "missing@2x.png" for the image set "Star" does not exist.
+/X/Sample.xcassets:./Logo.imageset/(null)[2d][stray.png]: warning: The image set "Logo" has an unassigned child.
+/X/Sample.xcassets:./OldIcon.appiconset/[][iphone][60x60][][][3x][][][][]: warning: OldIcon.appiconset/icon-wrong.png is 100x100 but should be 180x180.
+/* com.apple.actool.compilation-results */
+

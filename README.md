@@ -40,8 +40,9 @@ macOS with Xcode. Capabilities:
 | `project.read` (required) | low  | list the catalog's files, read `Contents.json` and images, publish problems           |
 | `process:xcrun` (optional)| high | `actool` for Validate, and `mktemp` / `rm` (through `xcrun`) for its throwaway folder |
 
-Without `process:xcrun` the catalog still shows; Validate reports that the capability is off. It has no network
-access.
+`process:xcrun` is optional and off until you allow it: the first Validate (it also runs when a catalog opens) says
+_Allow process:xcrun in Settings › Plugins to validate with actool_. Turn it on in Settings › Plugins › iOS Asset
+Catalogs, then press Validate. Without it the catalog still shows. It has no network access.
 
 ![An asset catalog made for the tests: image sets with light and dark images, color sets, App Icons, actool warnings](https://raw.githubusercontent.com/wildcatDownstairs/openidea-ios-assets/main/docs/screenshot.png)
 
@@ -53,12 +54,20 @@ _Install Plugin from Package File…_.
 
 ## Limits
 
-- The plugin API opens custom editors on files, not folders, so double-clicking the `.xcassets` folder itself
-  expands it as usual; open its `Contents.json` (or use the right-click entry).
-- The editor opens on **every** file named `Contents.json`. One outside an `.xcassets` folder shows a note; use
-  _Open as Text_ for it.
-- The right-click entry shows on every Project view item: a menu's `when` clause can't test the item's name yet.
-- The tool window flag is set for all windows once any open project has a catalog.
+What the plugin API doesn't offer yet, and what the plugin does instead:
+
+1. **Custom editors open on files, not folders**: `customEditors` patterns match file names, and the Project view
+   never asks editors to open a directory. Double-clicking the `.xcassets` folder expands it as usual, so the editor
+   opens on `Contents.json` — and therefore on **every** file named `Contents.json`; one outside an `.xcassets`
+   folder shows a note pointing to _Open as Text_.
+2. **Menu `when` clauses can't test the right-clicked item** (only `==` / `!=` on context keys, no name or extension
+   key): the right-click entry shows on every Project view item; off a catalog it opens the project's catalog (or
+   lists them).
+3. **No "this is an Xcode project" context key**: the plugin sets its own key when it starts (on opening a Swift or
+   Objective-C file) if an open project has a catalog, and that key applies to all windows.
+
+Other limits:
+
 - Validation runs with `--platform iphoneos --minimum-deployment-target 15.0`; catalogs for other platforms get
   iOS's rules.
 - Color swatches of `gray-gamma-22` and extended-range color spaces are drawn as sRGB (values are shown as written).
@@ -78,7 +87,6 @@ tests/
   catalog.test.ts    tests for catalog.ts against the fixture catalog
   fixtures/          Sample.xcassets (a throwaway catalog made for the tests) and actool's real output on it
 web/, dist/          build output, what the package ships (not committed; run yarn build before packing)
-icon-candidates/     icon drafts (not in the package)
 docs/                README screenshot (not in the package)
 ```
 

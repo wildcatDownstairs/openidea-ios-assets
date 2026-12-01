@@ -36,7 +36,9 @@ WebAssembly 组件，需要插件 API 1.16 及以上的 OpenIDEA。检查功能�
 | `project.read`（必需）     | 低   | 列出目录里的文件，读取 `Contents.json` 和图片，发布问题                 |
 | `process:xcrun`（可选）    | 高   | Validate 用的 `actool`，以及临时文件夹用的 `mktemp` / `rm`（经 `xcrun`） |
 
-不授予 `process:xcrun` 时目录照常显示，Validate 会提示该能力未开启。插件不访问网络。
+`process:xcrun` 是可选能力，默认关闭：第一次 Validate（打开目录时也会自动运行一次）会提示
+_Allow process:xcrun in Settings › Plugins to validate with actool_。在 Settings › Plugins › iOS Asset Catalogs
+里开启后再点 Validate 即可。不开启时目录照常显示。插件不访问网络。
 
 ![为测试生成的资源目录：浅色和深色图片集、颜色集、App 图标、actool 警告](https://raw.githubusercontent.com/wildcatDownstairs/openidea-ios-assets/main/docs/screenshot.png)
 
@@ -48,11 +50,18 @@ _Install Plugin from Package File…_ 安装。
 
 ## 限制
 
-- 插件 API 只能在文件上打开自定义编辑器，不能在文件夹上打开，所以双击 `.xcassets` 文件夹本身仍是展开它；
-  请打开它的 `Contents.json`（或用右键菜单）。
-- 编辑器会接管**所有**名为 `Contents.json` 的文件。不在 `.xcassets` 里的会显示提示，用 _Open as Text_ 打开即可。
-- 右键菜单项出现在项目视图的每一项上：菜单的 `when` 条件目前无法判断所选项的名字。
-- 只要任意一个打开的项目里有资源目录，所有窗口都会显示工具窗口。
+插件 API 目前缺少的能力，以及插件的替代做法：
+
+1. **自定义编辑器只能在文件上打开，不能在文件夹上打开**：`customEditors` 的 patterns 只匹配文件名，项目视图也
+   不会让编辑器打开目录。双击 `.xcassets` 文件夹本身仍是展开它，所以编辑器挂在 `Contents.json` 上——也就会接管
+   **所有**名为 `Contents.json` 的文件；不在 `.xcassets` 里的会显示提示，可用 _Open as Text_ 打开。
+2. **菜单的 `when` 条件无法判断右键的是哪一项**（只能对上下文键做 `==` / `!=`，没有文件名或扩展名的键）：
+   右键菜单项出现在项目视图的每一项上；不在目录里时打开项目里的目录（有多个就列出来选）。
+3. **没有「这是 Xcode 项目」的上下文键**：插件启动时（打开 Swift 或 Objective-C 文件时）如果打开的项目里有资源
+   目录，就设置自己的键，这个键对所有窗口生效。
+
+其他限制：
+
 - 检查固定用 `--platform iphoneos --minimum-deployment-target 15.0`；其他平台的目录也按 iOS 规则检查。
 - `gray-gamma-22` 和扩展范围颜色空间的色块按 sRGB 绘制（数值按原文显示）。
 - 超过 4 MB 的图片、超过 20000 个文件的目录只显示一部分。
@@ -71,7 +80,6 @@ tests/
   catalog.test.ts    catalog.ts 的测试，用下面的示例目录
   fixtures/          Sample.xcassets（为测试生成的临时目录）和 actool 对它的真实输出
 web/、dist/          构建产物，即打包的内容（不提交；打包前先 yarn build）
-icon-candidates/     图标草稿（不进包）
 docs/                README 截图（不进包）
 ```
 
